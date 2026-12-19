@@ -245,3 +245,20 @@ footer{flex-wrap:wrap}
  #reference p,#reference ol,#guide p,#guide label,#guide strong{font-size:10pt;line-height:1.35}
  #reference p,#reference li{break-inside:avoid}
 }
+
+@media screen and (prefers-reduced-motion:no-preference){
+ .reveal-pending:not(:focus-within){opacity:0}
+ .reveal-once{animation:copy-in .66s cubic-bezier(.2,.7,.25,1) var(--reveal-delay) backwards}
+ .reveal-once:is(.welcome-image,.gate-view,.photo){
+  animation-name:photo-in;animation-duration:.95s
+ }
+ .reveal-once:focus-within{animation:none}
+ @keyframes copy-in{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+ }
+ @keyframes photo-in{
+  from{opacity:0;clip-path:inset(0 0 16% 0);transform:translateY(26px) scale(.975)}
+  to{opacity:1;clip-path:inset(0);transform:translateY(0) scale(1)}
+ }
+}

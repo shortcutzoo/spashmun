@@ -103,3 +103,28 @@ if (expandGuide) {
     collapsed.forEach(topic => { topic.open = false })
   })
 }
+
+// Reveal each item once. Unobserved content stays visible by default.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reveal = new IntersectionObserver(entries => {
+    let sequence = 0
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      const item = entry.target
+      reveal.unobserve(item)
+      item.classList.remove('reveal-pending')
+      if (entry.boundingClientRect.top < 0 || item.matches(':focus-within')) continue
+      item.style.setProperty('--reveal-delay', Math.min(sequence++, 4) * 65 + 'ms')
+      item.classList.add('reveal-once')
+    }
+  })
+
+  document.querySelectorAll(`
+    .block.split > div:first-child > *, .welcome-image, #welcome .caption,
+    #letter-title, .letter-layout > *, #venue .gate-view,
+    .block details, .checklist label, .people article, .days, #timetable
+  `).forEach(item => {
+    item.classList.add('reveal-pending')
+    reveal.observe(item)
+  })
+}
