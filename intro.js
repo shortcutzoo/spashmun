@@ -36,6 +36,7 @@ function play() {
   explore.disabled = true
   skip.focus({preventScroll:true})
   video.currentTime = 0
+  video.playbackRate = 1.25
   video.style.objectPosition = '71% center'
   video.play().catch(error => {
     if (error.name !== 'AbortError') arrive()
