@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" id="top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPASH Model United Nations</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#010207;color:#f5f8ff;font:16px "Avenir Next","Helvetica Neue",Arial,sans-serif}
+[hidden]{display:none!important}
+#film,#entry{position:fixed;inset:0;width:100%;height:100%}
+#film{overflow:hidden;background:radial-gradient(circle at 75% 50%,#13223c,transparent 58%)}
+#entry{object-fit:cover;object-position:71% center}
+#credit{position:absolute;bottom:8px;left:12px;font-size:11px;color:#ddd;text-shadow:0 1px 4px black;text-decoration:none;background:#010207;padding:5px}
+@media (min-aspect-ratio:17/10) and (max-aspect-ratio:16/9){#credit{display:none}}
+:root{--paper:#fffaf0;--gutter:6vw;--serif:Georgia,"Times New Roman",serif}
+button{color:inherit;background:none;border:0;font:inherit;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+svg{width:20px;stroke:currentColor;fill:none;stroke-width:1.5;transition:transform .35s}
+#film:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#01050d 1%,#01050de6 29%,#01050da8 46%,transparent 67%);transition:opacity .8s}
+#titles,#skip,#credit{z-index:2}
+#titles{position:absolute;left:8vw;top:50%;transform:translateY(-45%);transition:opacity .55s,filter .6s,translate .8s}
+#film.playing:before{opacity:0}
+.playing #titles{opacity:0;filter:blur(7px);translate:-2vw 0;pointer-events:none}
+h2{font:normal min(8.6vw,15vh)/.99 var(--serif);letter-spacing:-.055em;color:var(--paper);margin:0}
+h1{font-size:min(7.7vw,13vh);line-height:1.04;font-weight:300;letter-spacing:-.064em;margin:0;color:#e5efff;text-shadow:0 2px 32px #0006}
+h1 span{display:block;color:#a6ceff}
+#explore,#replay,nav a{display:inline-flex;align-items:center;gap:14px;min-height:44px}
+#explore{display:flex;align-items:center;gap:22px;margin-top:6vh;font-size:12px;letter-spacing:.31em;text-transform:uppercase}
+#explore svg{width:72px;stroke-width:1}
+#explore:hover svg,nav a:hover svg{transform:translateX(5px)}
+#skip{position:absolute;bottom:2vh;right:3vw;padding:14px;color:white;font-size:14px;text-shadow:0 1px 4px black}
+.hero{display:flex;flex-direction:column;overflow:auto;padding:0 var(--gutter);color:var(--paper);background:linear-gradient(180deg,#041122cc,transparent 28%,#02112633 43%,#020f21ed 99%),linear-gradient(90deg,#01112391,transparent 72%),url("aerial.jpg") 50% 52% / cover;animation:arrive .85s both}
+.hero nav{display:flex;align-items:center;justify-content:space-between;gap:18px;animation:arrive .8s .75s both}
+
+
+
+#replay{font-size:14px;white-space:nowrap;gap:8px}
+#replay:hover svg{transform:rotate(-45deg)}
+#identity{margin-top:auto;padding-top:8vh}
+h2{font-size:min(9.7vw,16vh);text-shadow:0 2px 20px #0005;animation:rise 1s .65s both}
+h2 span{display:block}
+h2:focus{outline:none}
+.hero nav{justify-content:flex-start;gap:clamp(20px,4vw,80px);border-top:1px solid #fff8;margin-top:6vh;padding:3vh 0 5vh;animation-delay:1.1s}
+nav a{font-size:clamp(15px,1.35vw,24px);font-weight:500;position:relative}
+nav a:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav a:hover:after,nav a:focus-visible:after{transform:scaleX(1)}
+.hero nav a{color:#fff}
+@media(max-aspect-ratio:1/1){
+ #film:before{background:linear-gradient(0deg,#01050d 1%,#01050deb 27%,#01050da8 47%,transparent 70%)}
+ #titles{top:auto;bottom:12%;transform:none}
+ h1{font-size:min(14.5vw,8.5vh)}
+ #explore{margin-top:4vh}
+ .hero{background-position:65% center}
+ h2{font-size:12vw}
+}
+@media(max-width:740px){
+
+
+ #replay{font-size:13px}
+
+
+ nav a{gap:8px}
+}
+@media(max-height:500px) and (orientation:landscape){
+
+ #identity{padding-top:16px}
+ .hero nav{display:flex;gap:3vw;padding:1vh 0;margin-top:3vh;flex-wrap:wrap}
+ nav a{font-size:13px}
+
+}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="conference.css">
+<link rel="preload" as="image" href="aerial.jpg">
+<body>
+<header class="bar">
+<a class="brand" href="index.html#home"><img src="school-logo.png" alt="St. Paul American School Hanoi — home"></a>
+<button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<nav id="links" aria-label="Site navigation">
+<a href="index.html#home" aria-current="page">Home</a>
+<a href="committees.html">Committees</a>
+<a href="schedule.html">Schedule</a>
+<a href="delegate-guide.html">Delegate guide</a>
+<a href="secretariat.html">Secretariat</a>
+<a href="venue.html">Venue</a>
+<a href="registration.html">Registration</a>
+</nav>
+</header>
+<section id="film" aria-label="Flight to St. Paul American School Hanoi">
+<video id="entry" muted playsinline preload="auto" poster="orbit.jpg" src="globe-to-st-paul.mp4" aria-hidden="true"></video>
+<canvas id="orbit" aria-hidden="true"></canvas>
+<a id="credit" href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noopener">Powered by Esri · World Imagery</a>
+<div id="titles">
+<h1>The call to <span>diplomacy</span></h1>
+<button id="explore">Explore <svg viewBox="0 0 74 16" aria-hidden="true"><path d="M0 8H72M65 1L72 8 65 15"/></svg></button>
+</div>
+<button id="skip">Skip</button>
+</section>
+<main hidden>
+<div class="hero" id="home">
+<div id="identity">
+<h2 tabindex="-1">SPASH Model <span>United Nations</span></h2>
+<nav aria-label="Conference">
+<a href="#welcome">About the conference ↓</a>
+<button id="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Replay intro</button>
+</nav>
+</div>
+</div>
+<section id="welcome" class="block split">
+<div>
+<div class="label">Hanoi, Vietnam</div>
+<h3>Welcome to<br>SPASH MUN</h3>
+<p class="lead">What would you do if you had to speak for an entire country?</p>
+<p>At St. Paul American School Hanoi, Model United Nations gives students a chance to find out. As a delegate, you’ll research a country’s position, defend it in committee and work with other delegates to draft a resolution.</p>
+<p>If this is your first conference, start with the delegate guide. It takes you from your first research question to your opening speech.</p>
+<a class="link" href="delegate-guide.html">Prepare for committee →</a>
+</div>
+<div>
+<img class="welcome-image" src="images/placards.jpg" loading="lazy" alt="Country placards arranged in a United Nations meeting room">
+<div class="caption"><span>Conference dates</span> <span class="slot">Start date – End date</span></div>
+</div>
+</section>
+<section id="letter" class="block mist" aria-labelledby="letter-title">
+<h3 id="letter-title">A message from the Secretary-General</h3>
+<div class="letter-layout">
+<div class="opening">
+<p class="lead">Dear delegates,</p>
+<span class="slot letter-copy">Opening paragraph placeholder</span>
+</div>
+<figure class="photo"><figcaption>Secretary-General portrait</figcaption></figure>
+<div class="closing">
+<span class="slot letter-copy">Closing paragraph placeholder</span>
+<p>Sincerely,</p>
+<span class="slot">Secretary-General’s name</span>
+<p>Secretary-General, SPASH MUN</p>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<button id="contact-toggle" aria-expanded="false" aria-controls="contacts">Contact us</button>
+<a href="#top">Back to top ↑</a>
+<address id="contacts" hidden>
+<span class="slot">email1@example.com</span>
+<span class="slot">email2@example.com</span>
+<span class="slot">email3@example.com</span>
+</address>
+</footer>
+<script src="textures.js"></script>
+<script src="orbit.js"></script>
+<script src="intro.js"></script>
+<script src="conference.js"></script>
+</body>
+</html>
